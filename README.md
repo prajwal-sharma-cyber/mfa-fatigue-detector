@@ -1,0 +1,36 @@
+# MFA Fatigue Detector
+
+![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+
+Detects **MFA fatigue / push-bombing attacks** (MITRE ATT&CK **T1621**) in authentication logs: an attacker who already has a password spams MFA push notifications at 2am until a tired user taps *Approve*.
+
+## How it works
+- Reads a CSV auth log (`timestamp,user,event,ip`) — synthetic sample included
+- Sliding-window count of `mfa_push_sent` per user (default: 5+ pushes in 10 minutes)
+- **HIGH** for a push burst; **CRITICAL** if an approval lands during the burst (treat as account compromise)
+- Reports source IPs, burst start, and the exact analyst next step
+- Exit code 1 on findings, JSON mode for pipelines; standard library only
+
+## Quick start
+```bash
+git clone https://github.com/prajwal-sharma-cyber/mfa-fatigue-detector.git
+cd mfa-fatigue-detector
+python src/detector.py data/sample_auth_log.csv
+python src/detector.py data/sample_auth_log.csv --threshold 3 --window 5 --json
+python -m pytest -q
+```
+
+## Sample output
+```text
+[CRITICAL] a.nguyen: 6 MFA pushes in 10 min from 203.0.113.45 starting 2026-12-20T02:11:00+11:00 (T1621 MFA Request Generation)
+  -> Approved during burst: treat as account compromise - revoke sessions, reset password, contact user now
+```
+
+## Defensive notes
+Pair detection with number matching, sign-in risk policies, and user education: *never approve a push you didn't just trigger.*
+
+## Skills demonstrated
+Identity security · log analysis · sliding-window detection · ATT&CK mapping · Python testing
+
+## Author
+Prajwal Sharma — Master of Computing (Cyber Security), Southern Cross University (2026) · Melbourne, Australia · [LinkedIn](https://www.linkedin.com/in/prajwal-sharma-503435175)
