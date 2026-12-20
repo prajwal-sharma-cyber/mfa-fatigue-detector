@@ -1,0 +1,11 @@
+timestamp,user,event,ip
+2026-12-20T02:11:00+11:00,a.nguyen,mfa_push_sent,203.0.113.45
+2026-12-20T02:12:00+11:00,a.nguyen,mfa_push_sent,203.0.113.45
+2026-12-20T02:13:00+11:00,a.nguyen,mfa_denied,203.0.113.45
+2026-12-20T02:13:30+11:00,a.nguyen,mfa_push_sent,203.0.113.45
+2026-12-20T02:14:00+11:00,a.nguyen,mfa_push_sent,203.0.113.45
+2026-12-20T02:15:00+11:00,a.nguyen,mfa_push_sent,203.0.113.45
+2026-12-20T02:16:00+11:00,a.nguyen,mfa_push_sent,203.0.113.45
+2026-12-20T02:17:00+11:00,a.nguyen,mfa_approved,203.0.113.45
+2026-12-20T09:02:00+11:00,j.smith,mfa_push_sent,198.51.100.7
+2026-12-20T09:02:20+11:00,j.smith,mfa_approved,198.51.100.7
