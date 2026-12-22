@@ -26,6 +26,18 @@ python -m pytest -q
   -> Approved during burst: treat as account compromise - revoke sessions, reset password, contact user now
 ```
 
+## Denial escalation
+
+The companion check in `src/denial_escalation.py` looks at the user's side of
+the attack: 3+ `mfa_denied` events in 30 minutes is **HIGH** (attack likely in
+progress), and an approval after repeated denials is **CRITICAL** (the user
+gave in to stop the prompts - treat as compromise). See
+[`docs/denial-escalation.md`](docs/denial-escalation.md).
+
+```bash
+python src/denial_escalation.py data/sample_denial_escalation.csv
+```
+
 ## Defensive notes
 Pair detection with number matching, sign-in risk policies, and user education: *never approve a push you didn't just trigger.*
 
