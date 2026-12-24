@@ -38,6 +38,19 @@ gave in to stop the prompts - treat as compromise). See
 python src/denial_escalation.py data/sample_denial_escalation.csv
 ```
 
+## Off-hours pushes
+
+Push-bombing works because the victim is half asleep, so
+`src/off_hours.py` scores MFA pushes outside expected working hours
+(default 07:00-19:00 local) even when there are too few to trip the
+burst threshold: a single off-hours push is MEDIUM, 3+ in a day is
+HIGH, and an approval after repeated off-hours pushes is CRITICAL.
+See [`docs/off-hours-pushes.md`](docs/off-hours-pushes.md).
+
+```bash
+python src/off_hours.py data/sample_off_hours.csv
+```
+
 ## Defensive notes
 Pair detection with number matching, sign-in risk policies, and user education: *never approve a push you didn't just trigger.*
 
