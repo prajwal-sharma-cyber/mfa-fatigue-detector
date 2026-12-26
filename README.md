@@ -4,6 +4,23 @@
 
 Detects **MFA fatigue / push-bombing attacks** (MITRE ATT&CK **T1621**) in authentication logs: an attacker who already has a password spams MFA push notifications at 2am until a tired user taps *Approve*.
 
+## How to access this project
+
+**Who it's for:** SOC/identity analysts investigating MFA push-bombing (ATT&CK T1621), and learners studying identity attacks.
+
+**You need:** Python 3.10+; standard library only (pytest only for tests).
+
+1. Open the repository on GitHub and read this README top to bottom — the sample output below shows what you should see.
+2. Clone it and run the included synthetic sample (no real data needed):
+
+```bash
+git clone https://github.com/prajwal-sharma-cyber/mfa-fatigue-detector.git
+cd mfa-fatigue-detector
+python src/detector.py data/sample_auth_log.csv
+```
+
+3. Compare your terminal output with **Sample output** below, then explore the linked `docs/` guides and run the tests (`python -m pytest -q` where tests are included).
+
 ## How it works
 - Reads a CSV auth log (`timestamp,user,event,ip`) — synthetic sample included
 - Sliding-window count of `mfa_push_sent` per user (default: 5+ pushes in 10 minutes)
