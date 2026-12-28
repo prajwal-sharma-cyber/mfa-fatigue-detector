@@ -68,6 +68,23 @@ See [`docs/off-hours-pushes.md`](docs/off-hours-pushes.md).
 python src/off_hours.py data/sample_off_hours.csv
 ```
 
+## Push velocity & device change
+
+Flag machine-speed push bursts (>4 pushes/minute) and pushes to a device
+the user has never used before (MITRE T1621):
+
+```bash
+python3 src/push_velocity.py data/sample_push_velocity.csv
+```
+
+Sample output:
+
+```json
+{"user": "a.analyst", "peak_pushes_per_minute": 6, "new_device_pushes": 5, "severity": "CRITICAL", "mitre": "T1621"}
+```
+
+See [docs/push-velocity.md](docs/push-velocity.md).
+
 ## Defensive notes
 Pair detection with number matching, sign-in risk policies, and user education: *never approve a push you didn't just trigger.*
 

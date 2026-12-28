@@ -1,0 +1,8 @@
+timestamp,user,event,ip,device_id
+2026-12-28T02:00:00+11:00,a.analyst,mfa_push_sent,203.0.113.9,phone-a
+2026-12-28T02:00:05+11:00,a.analyst,mfa_push_sent,203.0.113.9,phone-b
+2026-12-28T02:00:10+11:00,a.analyst,mfa_push_sent,203.0.113.9,phone-b
+2026-12-28T02:00:15+11:00,a.analyst,mfa_push_sent,203.0.113.9,phone-b
+2026-12-28T02:00:20+11:00,a.analyst,mfa_push_sent,203.0.113.9,phone-b
+2026-12-28T02:00:25+11:00,a.analyst,mfa_push_sent,203.0.113.9,phone-b
+2026-12-28T09:15:00+11:00,b.user,mfa_push_sent,198.51.100.7,phone-c
