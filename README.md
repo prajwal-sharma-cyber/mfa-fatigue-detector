@@ -93,3 +93,8 @@ Identity security · log analysis · sliding-window detection · ATT&CK mapping 
 
 ## Author
 Prajwal Sharma — Master of Computing (Cyber Security), Southern Cross University (2026) · Melbourne, Australia · [LinkedIn](https://www.linkedin.com/in/prajwal-sharma-503435175)
+
+## Dormant-account reactivation (new)
+`src/dormant_account.py` flags first MFA success after 90+ dormant days,
+escalating with new device/country (MITRE T1078). Run
+`python3 src/dormant_account.py`. See [docs/dormant-account.md](docs/dormant-account.md).
