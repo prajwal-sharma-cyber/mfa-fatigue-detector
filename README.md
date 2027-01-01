@@ -98,3 +98,10 @@ Prajwal Sharma — Master of Computing (Cyber Security), Southern Cross Universi
 `src/dormant_account.py` flags first MFA success after 90+ dormant days,
 escalating with new device/country (MITRE T1078). Run
 `python3 src/dormant_account.py`. See [docs/dormant-account.md](docs/dormant-account.md).
+
+## MFA method-downgrade check (new)
+`src/method_downgrade.py` flags strong-to-weak second-factor changes
+(authenticator/FIDO2 to SMS/voice/email OTP, MITRE T1556.006), CRITICAL
+when a new-device/country sign-in follows. Run
+`python3 src/method_downgrade.py`. See
+[docs/method-downgrade.md](docs/method-downgrade.md).
